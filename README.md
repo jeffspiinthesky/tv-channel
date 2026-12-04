@@ -114,9 +114,8 @@ that's on you.
 teletext service to the channel as real DVB teletext (page 100), so the
 remote's teletext button works over DVB-T and over IPTV (TVHeadend). A
 TSDuck `tsp` service merges vbit2's TS output into ffplayout's stream and
-re-multicasts it on `239.1.1.2:5000`. It needs a one-line vbit2 fix, on
-[this branch](https://github.com/jeffspiinthesky/vbit2/tree/fix/ts-stuffing-data-unit-length)
-of the vbit2 fork. The guide covers it step by step, and `teletext/files/`
+re-multicasts it on `239.1.1.2:5000`. It needs a one-line vbit2 fix, which is on the `master` branch of
+[the vbit2 fork](https://github.com/jeffspiinthesky/vbit2). The guide covers it step by step, and `teletext/files/`
 holds the config, wrapper script, TSDuck XML patches and systemd units.
 
 ## Troubleshooting

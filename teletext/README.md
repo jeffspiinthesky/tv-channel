@@ -68,18 +68,21 @@ TSDuck. Adding the descriptor needs an XML patch (Step 3).
 
 ## Step 1 – Fix vbit2's TS stuffing bug
 
-The fix is on branch
-[`fix/ts-stuffing-data-unit-length`](https://github.com/jeffspiinthesky/vbit2/tree/fix/ts-stuffing-data-unit-length)
-of the jeffspiinthesky/vbit2 fork (commit `5874277`, based on upstream
-master). To use it:
+The fix is on the `master` branch of the
+[jeffspiinthesky/vbit2](https://github.com/jeffspiinthesky/vbit2) fork
+(commit `5874277`, merged in
+[PR #1](https://github.com/jeffspiinthesky/vbit2/pull/1)). The fork's
+`master` is upstream peterkvt80/vbit2 plus this fix. To use it:
 
 ```bash
 cd ~/vbit2
 git remote add fork https://github.com/jeffspiinthesky/vbit2.git   # if not already there
 git fetch fork
-git checkout fix/ts-stuffing-data-unit-length
+git merge fork/master
 make -j4
 ```
+
+`git merge` brings the fix into whatever branch you build from.
 
 Or make the change by hand on whatever branch you build from. Edit
 `service.cpp`. In `Service::_packetOutput`, under
