@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Adds the teletext component to the PITS-TV PMT.
+     teletext_type 1 = initial teletext page; page_number 100 is encoded by
+     TSDuck as magazine 1, page 0x00 (descriptor bytes 56 05 65 6E 67 09 00). -->
+<tsduck>
+  <PMT>
+    <component elementary_PID="999" stream_type="0x06" x-node="add">
+      <teletext_descriptor>
+        <teletext language_code="eng" teletext_type="1" page_number="100"/>
+      </teletext_descriptor>
+    </component>
+  </PMT>
+</tsduck>
