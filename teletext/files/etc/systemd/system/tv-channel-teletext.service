@@ -1,0 +1,17 @@
+[Unit]
+Description=Merge VBIT2 teletext into the TV channel (239.1.1.1 -> 239.1.1.2)
+After=ffplayout.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+ExecStart=/usr/lib/tv-channel-teletext/merge-wrapper.sh
+Restart=always
+RestartSec=5
+# tsp locks its 16MB packet buffer in RAM when allowed to
+LimitMEMLOCK=32M
+
+[Install]
+WantedBy=multi-user.target

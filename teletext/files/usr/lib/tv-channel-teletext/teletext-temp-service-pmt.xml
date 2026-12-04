@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PMT for the short-lived service 2 that exists only inside the tsp chain,
+     so that svresync can re-time vbit2's PCR/PTS onto the PITS-TV clock. -->
+<tsduck>
+  <PMT version="0" current="true" service_id="2" PCR_PID="999">
+    <component elementary_PID="999" stream_type="0x06"/>
+  </PMT>
+</tsduck>

@@ -16,6 +16,9 @@ ffplayout (multicast MPEG-TS; DVB service name set in its own web UI)
   -> antenna / attenuator
 ```
 
+Optionally, `tv-channel-teletext` sits between ffplayout and everything else
+and adds VBIT2 teletext to the stream (see [Teletext](#teletext-optional)).
+
 Two separate installable pieces, on purpose:
 
 - **The ffplayout fork** (its own `.deb`) is the playout engine -- it builds
@@ -100,10 +103,21 @@ that's on you.
 | `BANDWIDTH_HZ` | `8000000` | **Must match your country's real DVB-T broadcast standard, not an arbitrary choice.** 8MHz is the UK/most-of-Europe standard and is what this project validated end-to-end (GNU Radio -> HackRF -> a real TV). Only change this if your own country's terrestrial standard genuinely uses a different bandwidth -- this project's earlier 6MHz configuration was only ever confirmed against Kaffeine's non-standard channel definition, never a real TV. |
 | `CENTER_FREQ_HZ` | `610000000` | Transmit center frequency in Hz. Must be a frequency you're legally permitted to use. |
 | `TX_GAIN` | `40` | HackRF TX gain in dB. |
-| `FFPLAYOUT_MULTICAST_ADDR` / `FFPLAYOUT_MULTICAST_PORT` | `239.1.1.1` / `5000` | Where the relay joins ffplayout's multicast output. Must match ffplayout's own stream output config. |
+| `FFPLAYOUT_MULTICAST_ADDR` / `FFPLAYOUT_MULTICAST_PORT` | `239.1.1.1` / `5000` | Where the relay joins ffplayout's multicast output. Must match ffplayout's own stream output config. If you use [teletext](#teletext-optional), set this to the teletext-merged stream, `239.1.1.2`, instead. |
 | `RELAY_LISTEN_PORT` | `6000` | Local loopback port the relay re-emits on and the flowgraph listens on. |
 | `PACKETS_PER_DATAGRAM` | `40` | TS packets batched per UDP datagram between the relay and GNU Radio. See Troubleshooting. |
 | `TARGET_BITRATE_BPS` | unset (auto) | Overrides the bitrate auto-derived from `BANDWIDTH_HZ`. Only needed if you change the modulation profile itself. |
+
+## Teletext (optional)
+
+[`teletext/`](teletext/README.md) adds a [VBIT2](https://github.com/peterkvt80/vbit2)
+teletext service to the channel as real DVB teletext (page 100), so the
+remote's teletext button works over DVB-T and over IPTV (TVHeadend). A
+TSDuck `tsp` service merges vbit2's TS output into ffplayout's stream and
+re-multicasts it on `239.1.1.2:5000`. It needs a one-line vbit2 fix, on
+[this branch](https://github.com/jeffspiinthesky/vbit2/tree/fix/ts-stuffing-data-unit-length)
+of the vbit2 fork. The guide covers it step by step, and `teletext/files/`
+holds the config, wrapper script, TSDuck XML patches and systemd units.
 
 ## Troubleshooting
 
